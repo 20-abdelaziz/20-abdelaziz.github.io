@@ -1,5 +1,5 @@
 /* Colours: cobalt leads, pink supports, tomato is for actions. */
-:root{color-scheme:light;--blue:#2340ff;--pink:#ffc2dd;--hot:#ff4b2e;--ink:#0c1030;--paper:#fff;--pad:max(5vw,18px);--ease:cubic-bezier(.2,.8,.2,1);--d:1}
+:root{color-scheme:light;--blue:#1a2bc2;--pink:#ffc2dd;--hot:#ff4b2e;--ink:#0c1030;--paper:#fff;--pad:max(5vw,18px);--ease:cubic-bezier(.2,.8,.2,1);--d:1}
 [dir=rtl]{--d:-1}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
