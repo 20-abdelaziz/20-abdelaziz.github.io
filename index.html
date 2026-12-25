@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdelaziz Ali | Web and mobile developer</title>
+<meta name="description" content="Freelance web and mobile developer in Cairo. Websites and apps that work just as well in Arabic and English.">
+<link rel="canonical" href="https://20-abdelaziz.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abdelaziz Ali, web and mobile developer">
+<meta property="og:description" content="Freelance web and mobile developer in Cairo. Websites and apps that work just as well in Arabic and English.">
+<meta property="og:url" content="https://20-abdelaziz.github.io/">
+<meta property="og:image" content="https://20-abdelaziz.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/face.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work" data-ar="انتقل إلى الأعمال">Skip to work</a>
+
+<header id="top">
+  <a class="me" href="#home"><img src="img/face.webp" alt="" width="40" height="40"><b data-ar="عبدالعزيز علي">Abdelaziz Ali</b></a>
+  <nav id="nav" aria-label="Main">
+    <i class="dot" aria-hidden="true"></i>
+    <a href="#work" data-ar="الأعمال">Work</a>
+    <a href="#services" data-ar="الخدمات">Services</a>
+    <a href="#about" data-ar="عنّي">About</a>
+    <a href="#contact" data-ar="تواصل">Contact</a>
+  </nav>
+  <button id="lang" lang="ar" aria-label="التبديل إلى العربية"><span>عربي</span></button>
+  <a class="btn hot small" href="#contact" data-ar="ابدأ مشروعك">Start a project</a>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="run latin" aria-hidden="true" dir="ltr"><p>Abdelaziz Ali<s></s>Abdelaziz Ali<s></s></p><p>Abdelaziz Ali<s></s>Abdelaziz Ali<s></s></p></div>
+  <img class="portrait" src="img/me.webp" width="990" height="1172" alt="Abdelaziz Ali, smiling, in a black shirt" fetchpriority="high">
+  <div class="run arabic" aria-hidden="true" dir="ltr" lang="ar"><p><span dir="rtl">عبدالعزيز علي</span><s></s><span dir="rtl">عبدالعزيز علي</span><s></s></p><p><span dir="rtl">عبدالعزيز علي</span><s></s><span dir="rtl">عبدالعزيز علي</span><s></s></p></div>
+  <div class="foot">
+    <h1 data-ar="مواقع وتطبيقات تعمل بالعربية والإنجليزية بنفس الجودة.">Websites and apps that work just as well in Arabic and English.</h1>
+    <div class="go">
+      <p data-ar="مطوّر ويب وموبايل من القاهرة، ومتاح للعمل الحر.">Web and mobile developer in Cairo, taking freelance work.</p>
+      <div><a class="btn hot" href="#contact" data-ar="ابدأ مشروعك">Start a project</a><a class="btn line" href="#work" data-ar="شاهد الأعمال">See the work</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip" id="work">
+  <div class="head">
+    <h2 data-ar="اسحب من لغة إلى لغة">Drag from one language to the other</h2>
+    <p data-ar="موقع مطعم جارنيل: طلب أونلاين وحجز طاولات ولوحة تحكم للموظفين. النسخة العربية معكوسة بالكامل، وليست مجرد ترجمة.">Garnell is a sushi restaurant site with online ordering, table booking and a staff dashboard. The Arabic side is a true mirrored layout, not just translated text.</p>
+  </div>
+  <div class="cmp" dir="ltr">
+    <img src="img/garnell-en.webp" width="1280" height="900" alt="Garnell home page in English">
+    <img class="ar" src="img/garnell-ar.webp" width="1280" height="900" alt="Garnell home page in Arabic, mirrored right to left">
+    <span class="bar" aria-hidden="true"><b>‹ ›</b></span>
+    <input id="cmp" type="range" min="0" max="100" value="50" aria-label="Compare English and Arabic versions">
+  </div>
+  <div class="meta"><p>Django, JavaScript, Google Gemini</p><a class="btn ink" href="https://github.com/20-abdelaziz/garnell-restaurant" data-ar="شاهد المشروع">View the project</a></div>
+</section>
+
+<section class="stack" id="stack" aria-label="Featured projects"></section>
+
+<section class="more">
+  <h2 data-ar="مشاريع أخرى">More projects</h2>
+  <ul id="more"></ul>
+  <img id="peek" alt="" aria-hidden="true">
+</section>
+
+<section class="services" id="services">
+  <h2 data-ar="ما الذي أبنيه لك">What I can build for you</h2>
+  <ul id="svc"></ul>
+</section>
+
+<section class="about" id="about">
+  <div class="pic"><img src="img/me.webp" width="990" height="1172" alt="" loading="lazy"></div>
+  <div class="txt">
+    <h2 data-ar="أهلًا، أنا عبدالعزيز">Hi, I'm Abdelaziz</h2>
+    <p data-ar="طالب في السنة الرابعة بقسم تكنولوجيا علوم الحاسب في جامعة السويدي للتكنولوجيا. أبني المواقع والتطبيقات من الواجهة حتى قاعدة البيانات، وأهتم بأن يشعر المستخدم العربي أن المنتج صُمم له من البداية.">I'm a fourth-year Computer Science Technology student at Elsewedy University of Technology. I build sites and apps from the interface down to the database, and I care that Arabic readers feel the product was made for them from the start.</p>
+    <dl id="exp"></dl>
+  </div>
+  <div class="tools" aria-label="Tools" dir="ltr"><div id="t1"></div><div id="t2"></div></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 data-ar="احكِ لي عن مشروعك">Tell me about your project</h2>
+  <p data-ar="اكتب لي ما تحتاجه ومتى تحتاجه، بالعربية أو الإنجليزية.">Write what you need and when you need it, in Arabic or English.</p>
+  <a class="mail" href="mailto:tech.abdelaziz04@gmail.com" dir="ltr">tech.abdelaziz04<wbr>@gmail.com</a>
+  <div class="links">
+    <button class="btn hot" id="copy" data-ar="انسخ البريد">Copy email</button>
+    <a class="btn line" href="https://www.linkedin.com/in/abdelaziz-ali-a701862bb">LinkedIn</a>
+    <a class="btn line" href="https://github.com/20-abdelaziz">GitHub</a>
+  </div>
+</section>
+</main>
+<footer><p data-ar="عبدالعزيز علي، القاهرة">Abdelaziz Ali, Cairo</p><a href="#home" data-ar="إلى الأعلى">Back to top</a></footer>
+<div id="wipe" aria-hidden="true"><b></b></div>
+<script src="app.js"></script>
+</body>
+</html>
