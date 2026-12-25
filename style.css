@@ -3,7 +3,7 @@
 [dir=rtl]{--d:-1}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--blue);color:var(--ink);font:400 17px/1.65 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--ink);font:400 17px/1.65 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
 h1,h2,h3{font-weight:700;line-height:1.12;text-wrap:balance}
@@ -20,7 +20,7 @@ section{padding:clamp(112px,10vw,140px) var(--pad) clamp(72px,10vw,140px);positi
 .ink{background:var(--ink);color:#fff}.ink:hover{background:var(--blue)}
 
 /* header */
-header{position:fixed;z-index:50;top:16px;left:50%;translate:-50% 0;width:min(1060px,calc(100% - 28px));display:flex;align-items:center;gap:10px;padding:8px;border-radius:99px;background:var(--ink);color:#fff;transition:width .6s var(--ease),transform .5s var(--ease);animation:drop .9s .15s var(--ease) backwards}
+header{position:fixed;z-index:50;top:16px;left:50%;translate:-50% 0;width:min(1060px,calc(100% - 28px));display:flex;align-items:center;gap:10px;padding:8px;border-radius:99px;background:var(--blue);box-shadow:0 10px 34px #0c103059;color:#fff;transition:width .6s var(--ease),transform .5s var(--ease);animation:drop .9s .15s var(--ease) backwards}
 header.slim{width:min(860px,calc(100% - 28px))}
 @keyframes drop{from{transform:translateY(-120px)}}
 .me{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto;font-size:16px}
@@ -35,8 +35,10 @@ nav.on .dot{opacity:1}nav a.on{color:var(--ink)}
 #burger i{position:absolute;left:12px;right:12px;top:17px;height:3px;background:var(--ink);border-radius:3px;transition:.4s var(--ease)}#burger i+i{top:25px}
 .open #burger i{top:21px;rotate:45deg}.open #burger i+i{rotate:-45deg}
 
+/* The blue disc keeps the black shirt readable on the dark background. */
+.hero::before{content:"";position:absolute;left:50%;bottom:-16svh;width:92svh;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--blue)}
 /* hero: Latin runs behind the head, Arabic crosses in front of the shirt */
-.hero{height:100svh;min-height:640px;max-height:1100px;background:var(--blue);color:#fff;overflow:hidden;padding:0}
+.hero{height:100svh;min-height:640px;max-height:1100px;background:var(--ink);color:#fff;overflow:hidden;padding:0}
 .run{position:absolute;left:0;display:flex;width:max-content;font-weight:800;line-height:1;white-space:nowrap;will-change:transform}
 .run p{display:flex;align-items:center}
 .run s{width:.3em;height:.3em;border-radius:50%;background:var(--hot);margin:0 .22em;flex:none}
@@ -113,11 +115,11 @@ dl{margin-top:34px;display:grid}dl div{display:grid;grid-template-columns:1fr 1.
 .tools span{padding:12px 26px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:clamp(17px,1.7vw,24px)}.tools div+div span{background:var(--pink);color:var(--ink)}
 
 /* contact */
-.contact{background:var(--blue);color:#fff;text-align:center;padding-bottom:clamp(70px,9vw,130px)}
+.contact{background:var(--ink);color:#fff;text-align:center;padding-bottom:clamp(70px,9vw,130px)}
 .contact p{margin:18px auto 0;font-size:18px;max-width:46ch}
 .mail{display:block;margin:clamp(28px,5vw,64px) 0;font-weight:700;font-size:clamp(28px,5.5vw,92px);letter-spacing:-.045em;line-height:1.1;text-decoration:none;color:var(--pink);transition:color .3s,scale .5s var(--ease)}.mail:hover{color:#fff;scale:1.02}
 .links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-footer{background:var(--ink);color:#fff;padding:26px var(--pad);display:flex;justify-content:space-between;gap:20px;font-size:15px}footer a{line-height:32px}
+footer{background:var(--blue);color:#fff;padding:26px var(--pad);display:flex;justify-content:space-between;gap:20px;font-size:15px}footer a{line-height:32px}
 #wipe{position:fixed;inset:0;z-index:90;background:var(--pink);color:var(--ink);display:grid;place-items:center;transform:translateX(101%);visibility:hidden;font-size:min(22vw,260px)}#wipe b{font-weight:800}
 
 /* entrances move only; nothing is hidden while it waits */
@@ -130,7 +132,7 @@ footer{background:var(--ink);color:#fff;padding:26px var(--pad);display:flex;jus
 }
 @media(max-width:1000px){header .small{display:none}}
 @media(max-width:860px){
-  .hero{min-height:680px}.latin{top:92px;font-size:27vw}.arabic{top:47svh;font-size:19vw}
+  .hero{min-height:680px}.hero::before{width:min(104vw,58svh);bottom:20svh}.latin{top:92px;font-size:27vw}.arabic{top:47svh;font-size:19vw}
   .portrait{height:auto;width:min(118vw,57svh);bottom:17svh}
   .foot{flex-direction:column;align-items:stretch;gap:14px;background:var(--ink);padding-block:22px 26px}.hero h1,.go{width:auto}.go{gap:14px}.go p{font-size:16px}
   #burger{display:block;flex:none}
