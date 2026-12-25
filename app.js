@@ -23,7 +23,7 @@ const tools=[['Django','Next.js','React','TypeScript','FastAPI','Spring Boot','P
 const q=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;'),T=(tag,[e,a],x='')=>`<${tag} ${x} data-ar="${q(a)}">${e}</${tag}>`;
 $('#stack').innerHTML=cards.map((c,i)=>`<article class="card" style="--c:${c.c};--t:${c.t};--i:${i}"><div class="t">${T('h3',c.n)}${T('p',c.p)}<p class="k">${c.k}</p>${T('a',['View the project','شاهد المشروع'],`class="btn" href="${G+c.r}"`)}</div><div class="art ${c.w?'wide':'phones'}" ${c.w?'':'dir="ltr"'}>${(c.s||[c.w]).map(s=>`<img src="img/${s}.webp" alt="${c.n[0]} screen">`).join('')}</div></article>`).join('');
 $('#more').innerHTML=more.map(m=>`<li><a href="${G+m[3]}" data-img="img/${m[4]}.webp">${T('b',[m[0],m[1]])}<span>${m[2]}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></li>`).join('');
-$('#svc').innerHTML=svc.map((s,i)=>`<li>${demos[i]}${T('h3',s[0])}${T('p',s[1])}</li>`).join('');
+$('#svc').innerHTML=svc.map((s,i)=>`<li>${demos[i]}${T('h3',s[0])}${T('p',s[1])}${T('a',['Ask for this','اطلب هذه الخدمة'],`class="pick" href="#contact" data-type="${i}"`)}</li>`).join('');
 $('#exp').innerHTML=exp.map(s=>`<div>${T('dt',s[0])}${T('dd',s[1])}</div>`).join('');
 tools.forEach((t,i)=>$('#t'+(i+1)).innerHTML=[...t,...t,...t,...t].map(x=>`<span>${x}</span>`).join(''));
 
@@ -32,7 +32,7 @@ const texts=$$('[data-ar]');texts.forEach(e=>e.dataset.en=e.textContent);
 const lang=$('#lang'),wipe=$('#wipe');
 function setLang(l){root.lang=l;root.dir=l==='ar'?'rtl':'ltr';texts.forEach(e=>e.textContent=e.dataset[l]);
  const ar=l==='ar';lang.firstChild.textContent=ar?'English':'عربي';lang.lang=ar?'en':'ar';lang.setAttribute('aria-label',ar?'Switch to English':'التبديل إلى العربية');
- try{localStorage.setItem('lang',l)}catch{}requestAnimationFrame(mark)}
+ try{localStorage.setItem('lang',l)}catch{}$('#done').textContent='';requestAnimationFrame(mark)}
 let busy=false;
 lang.onclick=async()=>{if(busy)return;const l=root.lang==='ar'?'en':'ar';if(calm)return setLang(l);
  busy=true;const s=l==='ar'?1:-1,o={duration:480,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'},step=k=>Promise.race([wipe.animate(k,o).finished,new Promise(r=>setTimeout(r,800))]);
@@ -65,5 +65,20 @@ const peek=$('#peek');$$('#more a').forEach(a=>{a.onpointerenter=()=>{peek.src=a
 
 $('#copy').onclick=async e=>{const b=e.currentTarget,ar=root.lang==='ar';let ok=true;try{await navigator.clipboard.writeText('tech.abdelaziz04@gmail.com')}catch{ok=false}
  b.textContent=ok?(ar?'تم النسخ':'Copied'):(ar?'انسخه من الأعلى':'Copy it from above');setTimeout(()=>b.textContent=b.dataset[root.lang],1800)};
+// project request: the form only writes the message; the visitor sends it from their own app
+const MAIL='tech.abdelaziz04@gmail.com',form=$('#ask'),done=$('#done');
+$$('.pick').forEach(a=>a.onclick=()=>{form.elements.type[a.dataset.type].checked=true});
+const need=[$('#n'),$('#d')];
+function ok(f){const bad=!f.value.trim();f.setAttribute('aria-invalid',bad);return !bad}
+need.forEach(f=>f.oninput=()=>{if(f.getAttribute('aria-invalid')==='true')ok(f)});
+form.onsubmit=e=>{e.preventDefault();const ar=root.lang==='ar',bad=need.filter(f=>!ok(f));if(bad.length)return bad[0].focus();
+ const v=k=>$(`[name=${k}]`,form).value.trim(),type=$('[name=type]:checked + span',form).textContent;
+ const rows=[[ar?'الاسم':'Name',v('name')],[ar?'المطلوب':'Need',type],[ar?'التفاصيل':'Details',v('details')],[ar?'الموعد':'When',v('when')],[ar?'الميزانية':'Budget',v('budget')]].filter(x=>x[1]);
+ const text=(ar?'أهلًا عبدالعزيز، عندي مشروع أريد مناقشته معك.':'Hi Abdelaziz, I have a project to discuss.')+'\n\n'+rows.map(x=>x.join(': ')).join('\n');
+ const sub=encodeURIComponent((ar?'طلب مشروع: ':'Project request: ')+type),body=encodeURIComponent(text.replace(/\n/g,'\r\n'));
+ const gmail=`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${sub}&body=${body}`;
+ if(e.submitter?.value==='gmail')window.open(gmail,'_blank','noopener');else location.href=`mailto:${MAIL}?subject=${sub}&body=${body}`;
+ done.textContent=ar?'رسالتك جاهزة، ولم تُرسل بعد. أرسلها من بريدك. ':'Your message is ready but not sent yet. Send it from your email. ';
+ const l=document.createElement('a');l.href=gmail;l.target='_blank';l.rel='noopener';l.textContent=ar?'لم يُفتح شيء؟ افتحها في Gmail':'Nothing opened? Open it in Gmail';done.append(l)};
 let saved;try{saved=localStorage.getItem('lang')}catch{}if(saved==='ar')setLang('ar');onScroll();
 }

@@ -112,10 +112,23 @@ dl{margin-top:34px;display:grid}dl div{display:grid;grid-template-columns:1fr 1.
 .tools span{padding:12px 26px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:clamp(17px,1.7vw,24px)}.tools div+div span{background:var(--pink);color:var(--ink)}
 
 /* contact */
-.contact{background:var(--ink);color:#fff;text-align:center;padding-bottom:clamp(70px,9vw,130px)}
-.contact p{margin:18px auto 0;font-size:18px;max-width:46ch}
-.mail{display:block;margin:clamp(28px,5vw,64px) 0;font-weight:700;font-size:clamp(28px,5.5vw,92px);letter-spacing:-.045em;line-height:1.1;text-decoration:none;color:var(--pink);transition:color .3s,scale .5s var(--ease)}.mail:hover{color:#fff;scale:1.02}
-.links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.contact{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.say{position:sticky;top:120px}.say p{margin-top:18px;font-size:18px;max-width:42ch}
+.mail{display:block;margin:clamp(24px,3vw,44px) 0;font-weight:700;font-size:clamp(23px,2.35vw,40px);letter-spacing:-.03em;line-height:1.2;text-decoration:none;color:var(--pink);transition:color .3s}[dir=rtl] .mail{text-align:right}.mail:hover{color:#fff}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+form{background:var(--pink);color:var(--ink);border-radius:clamp(20px,3vw,40px);padding:clamp(22px,3vw,44px);display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0}legend,.f label{font-weight:600;padding:0;margin-bottom:10px;display:block;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;background:#fff;font-weight:500;font-size:15px;transition:background .2s,color .2s}
+.chips input:hover+span{background:#ffe9f3}.chips input:checked+span{background:var(--blue);color:#fff}.chips input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.f input,.f textarea{width:100%;min-height:54px;padding:13px 18px;border:2px solid transparent;border-radius:16px;background:#fff;color:var(--ink);font:400 17px/1.55 Alexandria,"Segoe UI",sans-serif;transition:border-color .2s}.f textarea{resize:vertical;display:block}
+.f :is(input,textarea):focus{outline:0;border-color:var(--blue)}.f [aria-invalid=true]{border-color:#b3200a}
+.err{display:none;margin-top:8px;color:#8f1705;font-weight:500;font-size:15px}[aria-invalid=true]+.err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.send{display:flex;flex-wrap:wrap;gap:10px}.send .hot:hover{background:var(--ink);color:#fff}
+.out{border-color:var(--ink);background:none;color:var(--ink)}.out:hover{background:var(--ink);color:#fff}
+#done:empty{display:none}#done{font-weight:500;font-size:16px}
+.pick{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;text-decoration-thickness:2px;text-underline-offset:6px}.pick:hover{color:var(--blue)}
 footer{background:var(--blue);color:#fff;padding:26px var(--pad);display:flex;justify-content:space-between;gap:20px;font-size:15px}footer a{line-height:32px}
 #wipe{position:fixed;inset:0;z-index:90;background:var(--pink);color:var(--ink);display:grid;place-items:center;transform:translateX(101%);visibility:hidden;font-size:min(22vw,260px)}#wipe b{font-weight:800}
 
@@ -123,7 +136,7 @@ footer{background:var(--blue);color:#fff;padding:26px var(--pad);display:flex;ju
 @supports(animation-timeline:view()){
   @keyframes up{from{transform:translateY(70px)}}
   @keyframes back{to{scale:.93;filter:brightness(.75)}}
-  .head>*,.more h2,.services>h2,.services li,.txt>*,.contact h2,.mail{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  .head>*,.more h2,.services>h2,.services li,.txt>*{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
   .pic img{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
   @media(min-width:861px) and (min-height:640px){.card:not(:last-child){animation:back linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 90%}}
 }
@@ -137,10 +150,10 @@ footer{background:var(--blue);color:#fff;padding:26px var(--pad);display:flex;ju
   nav .dot{display:none}nav a{font-size:clamp(40px,13vw,64px);font-weight:700;line-height:1.45;padding:0}
   .me b{transition:color .3s}.open .me b{color:var(--ink)}.open #lang{color:var(--ink);border-color:var(--ink)}
   .open nav{clip-path:circle(150vmax at calc(50% + var(--d)*(50% - 44px)) 46px);visibility:visible;transition:clip-path .65s var(--ease)}
-  .head,.card,.about,.services ul{grid-template-columns:minmax(0,1fr)}
+  .head,.card,.about,.contact,.services ul{grid-template-columns:minmax(0,1fr)}
   .cmp img{aspect-ratio:4/4.4}.bar b{width:56px;height:56px}
   .card{min-height:0}.art{aspect-ratio:1/.92;min-height:0}.wide{aspect-ratio:16/11}
   .more a{grid-template-columns:1fr auto}.more a span{grid-row:2}
-  .pic{aspect-ratio:1/1.05}dl div{grid-template-columns:1fr}
+  .pic{aspect-ratio:1/1.05}.say{position:static}.two{grid-template-columns:minmax(0,1fr)}.send .btn{flex:1 1 100%}dl div{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

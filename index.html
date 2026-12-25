@@ -84,14 +84,39 @@
 </section>
 
 <section class="contact" id="contact">
-  <h2 data-ar="احكِ لي عن مشروعك">Tell me about your project</h2>
-  <p data-ar="اكتب لي ما تحتاجه ومتى تحتاجه، بالعربية أو الإنجليزية.">Write what you need and when you need it, in Arabic or English.</p>
-  <a class="mail" href="mailto:tech.abdelaziz04@gmail.com" dir="ltr">tech.abdelaziz04<wbr>@gmail.com</a>
-  <div class="links">
-    <button class="btn hot" id="copy" data-ar="انسخ البريد">Copy email</button>
-    <a class="btn line" href="https://www.linkedin.com/in/abdelaziz-ali-a701862bb">LinkedIn</a>
-    <a class="btn line" href="https://github.com/20-abdelaziz">GitHub</a>
+  <div class="say">
+    <h2 data-ar="احكِ لي عن مشروعك">Tell me about your project</h2>
+    <p data-ar="املأ النموذج وستُفتح رسالة جاهزة في بريدك. راجعها ثم أرسلها.">Fill in the form and it opens a ready message in your email. Check it, then send it.</p>
+    <a class="mail" href="mailto:tech.abdelaziz04@gmail.com" dir="ltr">tech.abdelaziz04<wbr>@gmail.com</a>
+    <div class="links">
+      <button class="btn line" id="copy" data-ar="انسخ البريد">Copy email</button>
+      <a class="btn line" href="https://www.linkedin.com/in/abdelaziz-ali-a701862bb">LinkedIn</a>
+      <a class="btn line" href="https://github.com/20-abdelaziz">GitHub</a>
+    </div>
   </div>
+  <form id="ask" novalidate>
+    <fieldset>
+      <legend data-ar="ماذا تحتاج؟">What do you need?</legend>
+      <div class="chips">
+        <label><input type="radio" name="type" value="0" checked><span data-ar="موقع">Website</span></label>
+        <label><input type="radio" name="type" value="1"><span data-ar="تطبيق موبايل">Mobile app</span></label>
+        <label><input type="radio" name="type" value="2"><span data-ar="نسخة عربية وإنجليزية">Arabic and English version</span></label>
+        <label><input type="radio" name="type" value="3"><span data-ar="ميزة ذكاء اصطناعي">AI feature</span></label>
+        <label><input type="radio" name="type" value="4"><span data-ar="شيء آخر">Something else</span></label>
+      </div>
+    </fieldset>
+    <div class="f"><label for="n" data-ar="اسمك">Your name</label><input id="n" name="name" autocomplete="name" maxlength="80" aria-describedby="n-e"><p class="err" id="n-e" data-ar="اكتب اسمك.">Enter your name.</p></div>
+    <div class="f"><label for="d" data-ar="تفاصيل المشروع">About the project</label><textarea id="d" name="details" rows="4" maxlength="900" aria-describedby="d-e"></textarea><p class="err" id="d-e" data-ar="اكتب سطرًا أو سطرين عمّا تحتاجه.">Write a line or two about what you need.</p></div>
+    <div class="two">
+      <div class="f"><label for="w" data-ar="متى تحتاجه؟ (اختياري)">When do you need it? (optional)</label><input id="w" name="when" maxlength="60"></div>
+      <div class="f"><label for="b" data-ar="الميزانية (اختياري)">Budget (optional)</label><input id="b" name="budget" maxlength="60"></div>
+    </div>
+    <div class="send">
+      <button class="btn hot" value="mail" data-ar="أكمل بالبريد">Continue by email</button>
+      <button class="btn out" value="gmail" data-ar="افتح في Gmail">Open in Gmail</button>
+    </div>
+    <p id="done" role="status"></p>
+  </form>
 </section>
 </main>
 <footer><p data-ar="عبدالعزيز علي، القاهرة">Abdelaziz Ali, Cairo</p><a href="#home" data-ar="إلى الأعلى">Back to top</a></footer>
